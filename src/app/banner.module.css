@@ -1,0 +1,170 @@
+/* â”€â”€â”€ BANNER WRAP â”€â”€â”€ */
+.bannerWrap {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  /* â”€â”€â”€ BANNER IMAGE â”€â”€â”€ */
+  .bannerImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    animation: panLR 14s ease-in-out infinite;
+    transform: scale(1.05);
+  }
+  
+  @keyframes panLR {
+    0%   { transform: scale(1.05) translateX(0%); }
+    50%  { transform: scale(1.05) translateX(-5%); }
+    100% { transform: scale(1.05) translateX(0%); }
+  }
+  
+  /* â”€â”€â”€ DARK OVERLAY â”€â”€â”€ */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(2, 6, 23, 0.4) 0%,
+      rgba(2, 6, 23, 0.65) 100%
+    );
+  }
+  
+  /* â”€â”€â”€ STATS â”€â”€â”€ */
+  .stats {
+    position: absolute;
+    inset: 0;
+    bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  
+  .statItem {
+    text-align: center;
+    padding: 8px 16px;
+    border-right: 1px solid rgba(250, 204, 21, 0.3);
+  }
+  
+  .statItem:last-child {
+    border-right: none;
+  }
+  
+  .statVal {
+    font-size: 20px;
+    font-weight: bold;
+    color: #facc15;
+    letter-spacing: 0.5px;
+    transition: opacity 0.4s ease;
+  }
+  
+  .statLabel {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  
+  /* â”€â”€â”€ LIVE DOT â”€â”€â”€ */
+  .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+  
+  /* â”€â”€â”€ TICKER â”€â”€â”€ */
+  .ticker {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(2, 6, 23, 0.8);
+    border-top: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 5px 0;
+    overflow: hidden;
+  }
+  
+  .tickerInner {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 22s linear infinite;
+  }
+  
+  .tickerItem {
+    font-size: 11px;
+    color: #facc15;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+  
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  
+  /* â”€â”€â”€ TABLET (600px+) â”€â”€â”€ */
+  @media (min-width: 600px) {
+    .bannerWrap {
+      height: 240px;
+    }
+  
+    .statVal {
+      font-size: 24px;
+    }
+  
+    .statItem {
+      padding: 10px 24px;
+    }
+  
+    .statLabel {
+      font-size: 10px;
+    }
+  
+    .tickerItem {
+      font-size: 12px;
+    }
+  }
+  
+  /* â”€â”€â”€ DESKTOP (1024px+) â”€â”€â”€ */
+  @media (min-width: 1024px) {
+    .bannerWrap {
+      height: 320px;
+    }
+  
+    .statVal {
+      font-size: 30px;
+    }
+  
+    .statItem {
+      padding: 12px 32px;
+    }
+  
+    .statLabel {
+      font-size: 11px;
+    }
+  
+    .tickerItem {
+      font-size: 13px;
+      padding: 0 12px;
+    }
+  }
